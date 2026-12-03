@@ -12,6 +12,14 @@ public static void main(String[] args) {
 	System.out.print("Introduzca la longitud de la clave secreta: ");
 	int longitudNum=sc.nextInt();
 	
+	System.out.println("Clave generada. ¿Intentas acertarla?, tiene {"+longitudNum+"} de longitud");
+	
+	int[] claveUsuario=new int[longitudNum];
+	System.out.println("\n Introduce una clave: ");
+		
+	for(int i=0; i<claveUsuario.length; i++) {
+		claveUsuario[i]=sc.nextInt();
+	}
 	
 	
 }

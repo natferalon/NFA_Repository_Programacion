@@ -7,8 +7,6 @@ public static void main(String[] args) {
 	
 	Scanner sc=new Scanner(System.in);
 	
-	
-	
 	System.out.println("¿Cuantos números debe introducir el ususario?");
 	int n=sc.nextInt();
 	
@@ -51,10 +49,8 @@ public static void main(String[] args) {
 	
 	System.out.println("\nSuma de los números positivos-> "+sumaNumPositivos);
 	System.out.println("Media de los números positivos introducidos-> "+mediaPos);
-	
 	System.out.println("\nSuma de los números negativos-> "+sumaNumNegativos);
-	System.out.println("Media de los números negativos introducidos-> "+mediaNeg);
-	
+	System.out.println("Media de los números negativos introducidos-> "+mediaNeg);	
 	System.out.println("\nNúmero de 0 introducidos-> "+numCeros);
 	
 }
