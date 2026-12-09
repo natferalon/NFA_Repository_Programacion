@@ -9,7 +9,7 @@ public class EJEMPLOS_ARRAYS {
 		// edades();
 		// naturales();
 		// nombres();
-		// colores();
+		colores();
 		// notas();
 		// caracteres();
 	}

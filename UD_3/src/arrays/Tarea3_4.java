@@ -12,10 +12,10 @@ public class Tarea3_4 {
 
 		System.out.print("Introduzca la longitud de la clave secreta: ");
 		int longitudNum = sc.nextInt();
-
+//-------------------------------------------------------------------------------------------------------------
 		int[] claveSecreta = GenerarClaveSecreta(longitudNum);
 		System.out.println("Clave generada. ¿Intentas acertarla?, tiene {" + longitudNum + "} de longitud");
-
+//-------------------------------------------------------------------------------------------------------------
 		int[] claveUsuario = new int[longitudNum];
 
 		do {
@@ -36,7 +36,9 @@ public class Tarea3_4 {
 					System.out.println("{ " + claveUsuario[i] + " } es igual");
 
 				} else if (claveUsuario[i] > claveSecreta[i]) {
-					System.out.println("{ " + claveUsuario[i] + " } es mayor");//Esta diciendo que el número introducido por el usuario es mayor al secreto
+					System.out.println("{ " + claveUsuario[i] + " } es mayor");// Esta diciendo que el número
+																				// introducido por el usuario es mayor
+																				// al secreto
 
 				} else {
 					System.out.println("{ " + claveUsuario[i] + " } es menor");
@@ -49,6 +51,7 @@ public class Tarea3_4 {
 
 	}
 
+//-------------------------------------------------------------------------------------------------------------
 	public static int[] GenerarClaveSecreta(int longitudNum) {
 
 		int[] claveSecreta = new int[longitudNum];

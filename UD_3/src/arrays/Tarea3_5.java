@@ -17,7 +17,7 @@ public class Tarea3_5 {
 		}
 		Arrays.sort(serie1);
 		System.out.println("Tabla 1 ordenada-> " + Arrays.toString(serie1));
-
+//-------------------------------------------------------------------------------------------------------------
 		System.out.println("Segunda serie:");
 		for (int i = 0; i < serie2.length; i++) {
 			System.out.print("Introduce un entero: ");
@@ -25,7 +25,7 @@ public class Tarea3_5 {
 		}
 		Arrays.sort(serie2);
 		System.out.println("Tabla 2 ordenada: " + Arrays.toString(serie2));
-
+//-------------------------------------------------------------------------------------------------------------
 		int[] fusion = new int[serie1.length + serie2.length];// Fusiono las dos tablas
 		int i = 0; // posición en serie1
 		int j = 0; // posición en serie2

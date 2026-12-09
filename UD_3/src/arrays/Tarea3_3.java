@@ -44,6 +44,7 @@ public static void main(String[] args) {
 		numCeros++;
 	}
 	}
+//-------------------------------------------------------------------------------------------------------------
 	double mediaPos=sumaNumPositivos/numPositivo;
 	double mediaNeg=sumaNumNegativos/numNegativo;
 	

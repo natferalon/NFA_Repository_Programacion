@@ -10,7 +10,7 @@ public class Tarea3_2 {
 		
 		System.out.println("¿Cuantos números desea introducir?");
 		int numeros=sc.nextInt();
-		
+//-------------------------------------------------------------------------------------------------------------		
 		int[] numEnteros=new int[numeros];
 		
 		System.out.println("Introduce los "+numeros+ " números :");
@@ -18,7 +18,7 @@ public class Tarea3_2 {
 		for(int i=0;i<numEnteros.length; i++) {
 			numEnteros[i]=sc.nextInt();
 		}
-		
+//-------------------------------------------------------------------------------------------------------------		
 		for(int i=numEnteros.length-1;i>=0; i--) {
 			System.out.println("En la posición "+i+" se encuentra guardado el número "+numEnteros[i]);
 		}

@@ -21,7 +21,7 @@ public class Tarea3_1 {
 		for(int i=0;i<numDecimal.length;i++) 
 			System.out.println("El número introducido en la posición "+i+" es -> "+numDecimal[i]);
 		
-		
+//-------------------------------------------------------------------------------------------------------------		
 		//Alternativa
 		
 		System.out.println("\nAlternativa");
