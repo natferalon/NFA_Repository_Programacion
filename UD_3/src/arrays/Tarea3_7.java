@@ -1,14 +1,26 @@
 package arrays;
 
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class Tarea3_7 {
 	public static void main(String[] args) {
-		int[][] notas = { // 5 Notas, 1 por cada alumno (5 alumnos)
-				{ 5, 4, 6, 7, 7 }, // Primer trimestre
-				{ 6, 5, 7, 8, 8 }, // Segundo trimestre
-				{ 7, 6, 8, 9, 9 }// Tercer Trimestre
-		};
+		
+		Scanner sc=new Scanner(System.in);
+		
+		int[][] notas = new int[3][5];                      /*{ // 5 Notas, 1 por cada alumno (5 alumnos)
+													{ 5, 4, 6, 7, 7 }, // Primer trimestre
+													{ 6, 5, 7, 8, 8 }, // Segundo trimestre
+													{ 7, 6, 8, 9, 9 }// Tercer Trimestre
+											};*/
+		System.out.println("Introduce las notas (números enteros) de los alumnos por trimestre: ");
+		for(int i=0; i<notas.length;i++) {
+			for(int j=0; j<notas[i].length; j++) {
+				System.out.print("-> " );
+				notas[i][j]=sc.nextInt();
+				
+			}
+		}
 
 		notasTrimestre(notas);
 		System.out.println("\n----------------------------------------------------------------");
