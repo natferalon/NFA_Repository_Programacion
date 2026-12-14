@@ -2,64 +2,93 @@ package arrays;
 
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Tarea5_Caballos {
-public static void main(String[] args) {
-	
-	String[] nombresCaballos= {"Rayo","Pegaso","Trueno","Relámpago","Tornado"};
-	
-	int[] puntuacion=new int[5];
-	
-	System.out.println("Ronda 1");
-	
-	//System.out.println(tiradaRandom(puntuacion));
-	//mostrarArray(tiradaRandom(puntuacion));
-	mostrarArrayString(nombresCaballos);
-//	System.out.println(Arrays.toString(tiradaRandom(puntuacion)));
-//	Arrays.toString(tiradaRandom(puntuacion));
-//	Arrays.toString(mostrarArrayString(nombresCaballos));
-	
-	
-	
-}
-public static String[][] arryBidimensional(String[] a, int[] b ){
-	
-	String [][] arrayBi= new String[5][5];
-	
-	for (int i = 0; i < arrayBi.length; i++) {
-		
-		for (int j = 0; j < arrayBi.length; j++) {
-			
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+
+		String[] nombresCaballos = { "Rayo", "Pegaso", "Trueno", "Relámpago", "Tornado" };
+
+		int[] puntuacion = new int[5];
+
+		int numRonda = 1;
+		int rondasTotales = 0;
+		boolean ganador = false;
+		String nombreCaballoGanador = null;
+
+		System.out.println("Carrera de caballos");
+		String enter;
+		do {
+
+			System.out.println("Pulsa enter para continuar: ");
+			enter = sc.nextLine();
+
+			System.out.println("Ronda " + numRonda);
+
+			Imprimir(nombresCaballos, tiradaRandom(puntuacion));
+
+			int mejorPuntuacion = 0;// Inicializo la variable fuera del for y a 0 para que por cada iteración de la
+									// i (en caso de superar los 20)se reinicie la cuenta
+
+			for (int i = 0; i < puntuacion.length; i++) {
+
+				if (puntuacion[i] >= 20) {
+					if (puntuacion[i] > mejorPuntuacion) {// Con este ifestoy corrigiendo/evitando un error en el caso
+															// de que
+															// en la misma ronda dos caballos lleguen a 20 o superen los
+															// 20
+						ganador = true;
+						nombreCaballoGanador = nombresCaballos[i];
+						mejorPuntuacion = puntuacion[i];// Con esto estoy actualizando la variable para que en el caso
+														// de superar los 20 en alguna iteración de la i, se
+														// quede/guarde la puntuación más alta para en el caso de que 2
+														// caballos superen los 20, gane el que más puntos lleve
+					}
+				}
+
+			}
+			numRonda++;
+			rondasTotales++;
+			System.out.println("---------------------------------------------------");
+		} while (!ganador);
+
+		System.out.println("Caballo Ganador -> " + nombreCaballoGanador);
+		System.out.println("Total Rondas disputadas -> " + rondasTotales);
+
+	}
+
+	public static void Imprimir(String[] a, int[] b) {
+
+		for (int i = 0; i < a.length; i++) {
+			System.out.print(a[i]);
+			for (int j = 0; j < b[i]; j++) {
+				System.out.print("#");
+			}
+			System.out.println();
 		}
+
 	}
-	
-	return null;
-	
-}
-public static int[] tiradaRandom(int[] puntuacion) {
-	
-	Random numero=new Random();
-	
-	for (int i = 0; i < puntuacion.length; i++) {
-		puntuacion[i] = numero.nextInt(3) + 1;
-		
+
+	public static int[] tiradaRandom(int[] puntuacion) {
+
+		Random numero = new Random();
+
+		for (int i = 0; i < puntuacion.length; i++) {
+			puntuacion[i] += numero.nextInt(3) + 1;
+
+		}
+		Arrays.toString(puntuacion);
+		return puntuacion;
 	}
-	Arrays.toString(puntuacion)
-;	return puntuacion;
-}
-//public static int[] mostrarArray(int[] a) {
-//	
-//	for (int mostrar: a) {
-//		System.out.println(mostrar);
-//	}
-//	
-//}
-public static String[] mostrarArrayString(String[] a) {
-	
-	for( String mostrar:a) {
-		System.out.println(mostrar);
+
+	public static String[] mostrarArrayString(String[] a) {
+
+		for (String mostrar : a) {// Esta es la otra forma que hay de recorrer el array, como dijo el profesor
+			System.out.println(mostrar);
+		}
+		return a;
+
 	}
-	return a;
-	
-}
+
 }
