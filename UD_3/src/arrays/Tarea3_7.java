@@ -106,6 +106,7 @@ public class Tarea3_7 {
 
 		System.out.println("MEDIA ANUAL POR ALUMNO :");
 		System.out.println(" ");
+		
 		for(int j=0; j<notas[0].length; j++) {
 			
 			int sumaNotasAlumnos=0;
@@ -115,6 +116,7 @@ public class Tarea3_7 {
 				sumaNotasAlumnos+=notas[i][j];
 				
 			}
+			
 			double media= (double)sumaNotasAlumnos/notas.length;
 			//System.out.println(sumaNotasAlumnos);
 			System.out.println("Alumno "+(j+1)+" su media es -> "+media);

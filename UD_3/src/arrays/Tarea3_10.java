@@ -28,9 +28,9 @@ public class Tarea3_10 {
 			System.out.print("-> ");
 			tabla[i] = sc.nextInt();
 
-			boolean par = tabla[i] % 2 == 0;
+			//boolean par = tabla[i] % 2 == 0;
 
-			if (par == true) {
+			if (tabla[i] % 2 == 0) {
 				i++;
 
 			} else {

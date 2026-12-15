@@ -18,6 +18,29 @@ public class Tarea5_Caballos {
 		String nombreCaballoGanador = null;
 
 		System.out.println("Carrera de caballos");
+		
+		System.out.println("¡HAGAN SUS APUESTAS!");
+		
+		double totalApostado=0.0;
+		double dineroRestante=20.0;
+		int seleccionCaballo;
+		double importeApostado=0.0;
+		boolean respuesta=false;
+		
+		do {
+			System.out.println("Caballos Disponibles: ");
+			
+			for (int i = 0; i < puntuacion.length; i++) {
+				System.out.print((i+1)+" . ");
+				System.out.println(nombresCaballos[i]);
+				}
+			System.out.println("\nTotal apostado : "+totalApostado+" €");
+			System.out.println("Dinero Restante : "+dineroRestante+" €");
+			
+			//switch(respuesta)
+		} while ((dineroRestante!=0)||(respuesta==true));
+		
+		
 		String enter;
 		do {
 
