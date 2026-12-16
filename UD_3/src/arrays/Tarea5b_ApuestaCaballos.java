@@ -18,10 +18,13 @@ public class Tarea5b_ApuestaCaballos {
 		String nombreCaballoGanador = null;
 
 		System.out.println("Carrera de caballos");
-		
+
 		System.out.println("¡HAGAN SUS APUESTAS!");
-		apuestas(nombresCaballos);
+		double[] apuesta = new double[5];// array para guardar las apuestas
+
+		double totalApostado = realizarApuesta(sc, nombresCaballos, apuesta);
 		
+
 		String enter;
 		do {
 
@@ -61,50 +64,70 @@ public class Tarea5b_ApuestaCaballos {
 		System.out.println("Total Rondas disputadas -> " + rondasTotales);
 
 	}
-public static void apuestas(String[] a) {
-	Scanner sc = new Scanner(System.in);
-	
-	double totalApostado= 0.0;
-	double dineroRestante=20.0;
-	int seleccionCaballo;
-	double importeApuesta;
-	String opcion;
-	boolean continuar=true;
-	
-	do {
-		System.out.println("Caballos Disponibles: ");
+
+	public static double realizarApuesta(Scanner sc, String[] a, double[] b) {// metodo que solicita, valida y registra
+																				// la apuesta del usuario
+//	Scanner sc = new Scanner(System.in); !!NO NECESITO volver a crear el escaner dentro del metodo, como ya lo tengo en el main solo lo llamo
+
+		double totalApostado = 0.0;
+		double dineroRestante = 20.0;
+		int seleccionCaballo;
+		double importeApuesta;
+		String opcion;
+		boolean continuar = true;
+
+		do {
+			System.out.println("Caballos Disponibles: ");
+
+				for (int i = 0; i < a.length; i++) {
+					System.out.print((i + 1) + ". ");
+					System.out.println(a[i]);
+				}
+
+			System.out.println("\nTotal apostado: " + totalApostado);
+			System.out.println("Dinero restante: " + dineroRestante);
+			
+				do {
+				System.out.print("Seleccione caballo (1-5): ");
+				seleccionCaballo = sc.nextInt();
+				//Hacer que salte un mensaje en caso de error
+				
+				}while((seleccionCaballo<1)||(seleccionCaballo>a.length));
+				
+			
+			System.out.print("Importe a apostar: ");
+			importeApuesta = sc.nextDouble();
+			
+				if (importeApuesta > dineroRestante) {
+					System.out.println("Supera el límite de 20€");
+				} else {
+					b[(seleccionCaballo-1)]+=importeApuesta;
+					totalApostado += importeApuesta;
+					dineroRestante -= importeApuesta;
+				}
+				
+			System.out.print("¿Desea realizar otra apuesta? (s/n): ");
+			opcion = sc.next().toLowerCase();
+
+			switch (opcion) {
+			case "n": 
+				continuar = false;
+				break;
+			case "s":
+				continuar=true;	
+				break;
+			default:
+				throw new IllegalArgumentException("Opcion no valida: " + opcion);
+			}
+
+		} while ((dineroRestante > 0.0) && (continuar == true));
+		// tenia puesto: != pero con eso no cortaba el bucle al llegar a -5 por ejplo
 		
-		for (int i = 0; i < a.length; i++) {
-			System.out.print((i+1)+". ");
-			System.out.println(a[i]);
-		}
+		sc.nextLine();
 		
-		System.out.println("\nTotal apostado: "+totalApostado);
-		System.out.println("Dinero restante: "+dineroRestante);
-		System.out.print("Seleccione caballo (1-5): ");
-		seleccionCaballo=sc.nextInt();
-		System.out.print("Importe a apostar: ");
-		importeApuesta=sc.nextDouble();
-		if(importeApuesta>dineroRestante) {
-			System.out.println("Supera el límite de 20€");
-		}else {
-			totalApostado+=importeApuesta;
-			dineroRestante-=importeApuesta;
-		}
-		System.out.print("¿Desea realizar otra apuesta? (s/n): ");
-		opcion=sc.next().toLowerCase();
-		
-		switch (opcion) {
-		case "n": {
-			continuar=false;
-		break;
-		}
-		default:
-			throw new IllegalArgumentException("Opcion no valida: " + opcion);
-		}
-		
-	} while ((dineroRestante!=0.0)||(continuar==true));
-}
+		return totalApostado;
+	}
+
 	public static void Imprimir(String[] a, int[] b) {
 
 		for (int i = 0; i < a.length; i++) {
