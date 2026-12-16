@@ -18,6 +18,10 @@ public class Tarea5b_ApuestaCaballos {
 		String nombreCaballoGanador = null;
 
 		System.out.println("Carrera de caballos");
+		
+		System.out.println("¡HAGAN SUS APUESTAS!");
+		apuestas(nombresCaballos);
+		
 		String enter;
 		do {
 
@@ -57,7 +61,50 @@ public class Tarea5b_ApuestaCaballos {
 		System.out.println("Total Rondas disputadas -> " + rondasTotales);
 
 	}
-
+public static void apuestas(String[] a) {
+	Scanner sc = new Scanner(System.in);
+	
+	double totalApostado= 0.0;
+	double dineroRestante=20.0;
+	int seleccionCaballo;
+	double importeApuesta;
+	String opcion;
+	boolean continuar=true;
+	
+	do {
+		System.out.println("Caballos Disponibles: ");
+		
+		for (int i = 0; i < a.length; i++) {
+			System.out.print((i+1)+". ");
+			System.out.println(a[i]);
+		}
+		
+		System.out.println("\nTotal apostado: "+totalApostado);
+		System.out.println("Dinero restante: "+dineroRestante);
+		System.out.print("Seleccione caballo (1-5): ");
+		seleccionCaballo=sc.nextInt();
+		System.out.print("Importe a apostar: ");
+		importeApuesta=sc.nextDouble();
+		if(importeApuesta>dineroRestante) {
+			System.out.println("Supera el límite de 20€");
+		}else {
+			totalApostado+=importeApuesta;
+			dineroRestante-=importeApuesta;
+		}
+		System.out.print("¿Desea realizar otra apuesta? (s/n): ");
+		opcion=sc.next().toLowerCase();
+		
+		switch (opcion) {
+		case "n": {
+			continuar=false;
+		break;
+		}
+		default:
+			throw new IllegalArgumentException("Opcion no valida: " + opcion);
+		}
+		
+	} while ((dineroRestante!=0.0)||(continuar==true));
+}
 	public static void Imprimir(String[] a, int[] b) {
 
 		for (int i = 0; i < a.length; i++) {
