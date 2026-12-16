@@ -16,7 +16,7 @@ public class Tarea5b_ApuestaCaballos {
 		int rondasTotales = 0;
 		boolean ganador = false;
 		String nombreCaballoGanador = null;
-
+		double apuestaGanadora=0;
 		System.out.println("Carrera de caballos");
 
 		System.out.println("¡HAGAN SUS APUESTAS!");
@@ -24,12 +24,12 @@ public class Tarea5b_ApuestaCaballos {
 
 		double totalApostado = realizarApuesta(sc, nombresCaballos, apuesta);
 		
-
-		String enter;
+		
+		System.out.println("\n----------------------------------------------------------");
 		do {
 
 			System.out.println("Pulsa enter para continuar: ");
-			enter = sc.nextLine();
+			sc.nextLine();
 
 			System.out.println("Ronda " + numRonda);
 
@@ -51,6 +51,7 @@ public class Tarea5b_ApuestaCaballos {
 														// de superar los 20 en alguna iteración de la i, se
 														// quede/guarde la puntuación más alta para en el caso de que 2
 														// caballos superen los 20, gane el que más puntos lleve
+						apuestaGanadora=apuesta[i];
 					}
 				}
 
@@ -60,8 +61,14 @@ public class Tarea5b_ApuestaCaballos {
 			System.out.println("---------------------------------------------------");
 		} while (!ganador);
 
+		System.out.println("\n============ RESULTADO FINAL ===============");
+		
 		System.out.println("Caballo Ganador -> " + nombreCaballoGanador);
 		System.out.println("Total Rondas disputadas -> " + rondasTotales);
+		System.out.println("Total apostado: "+totalApostado +" €");
+			double premio= apuestaGanadora*3;
+		System.out.println("Premio obtenido : "+premio+" €");
+		System.out.println("Beneficio neto : "+(premio-totalApostado)+" €");
 
 	}
 
@@ -122,6 +129,12 @@ public class Tarea5b_ApuestaCaballos {
 
 		} while ((dineroRestante > 0.0) && (continuar == true));
 		// tenia puesto: != pero con eso no cortaba el bucle al llegar a -5 por ejplo
+		
+		System.out.println("========= APUESTAS REALIZADAS ===========");
+		
+		for (int i = 0; i < a.length; i++) {
+			System.out.println(a[i]+" -> "+b[i]+" €");
+		}
 		
 		sc.nextLine();
 		
