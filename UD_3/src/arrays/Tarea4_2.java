@@ -20,7 +20,26 @@ public class Tarea4_2 {
 
 		System.out.println("\n\nArray RESULTADO: ");
 
+		for (int i = 0; i < palabras.length;i++) {
+			for(int j=0; j < colores.length;j++) {
+				if(colores[j]==palabras[i]) {
+				resultado[i]=palabras[i];
+				//System.out.print(resultado[i]);
+				
+			}else {
+				int z= resultado.length-1;
+				resultado[z]=palabras[i];
+				z--;
+			}
+				}
+		}
+			
+				
+	mostrarIndiceArrays(resultado);
+	mostrarElementoArray(resultado);
+		
 	}
+	
 
 	public static void pedirPalabras(String[] a, Scanner sc) {
 		System.out.println("Introduce 8 palabras ");
