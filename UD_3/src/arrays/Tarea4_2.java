@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Tarea4_2 {
 	public static void main(String[] args) {
-
+		
 		Scanner sc = new Scanner(System.in);
 
 		String[] palabras = new String[8];
@@ -20,17 +20,24 @@ public class Tarea4_2 {
 
 		System.out.println("\n\nArray RESULTADO: ");
 
+		int posicion=0;
+		
 		for (int i = 0; i < palabras.length;i++) {
+			boolean esColor=false;
 			for(int j=0; j < colores.length;j++) {
-				if(colores[j]==palabras[i]) {
-				resultado[i]=palabras[i];
-				//System.out.print(resultado[i]);
+				if(colores[j].equals(palabras[i])) {
 				
+				esColor=true;
+				//System.out.print(resultado[i]);
 			}else {
 				int z= resultado.length-1;
 				resultado[z]=palabras[i];
 				z--;
 			}
+				}
+			if(esColor==true) {
+				resultado[posicion]=palabras[i];
+				posicion++;
 				}
 		}
 			
