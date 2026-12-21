@@ -27,24 +27,23 @@ public static void main(String[] args) {
 	
 	System.out.println("\n¿Seras capaz de adivinarlo?");
 	
-	generarObjetivoRandom(objetivos);
+	int posicion= generarObjetivoRandom(objetivos);
+	
 	
 	do {
 		System.out.println("Introduce una característica: ");
 		opcion=sc.next();
 		
 		for (int i = 0; i < caracteristicas.length; i++) {
-			for (int j = 0; j < caracteristicas.length; j++) {
-				
-				if(opcion.equals(caracteristicas[i][j])) {
-					
-					System.out.println("SI");
-					
-				}else {
-					System.out.println("NO!!");
-				}
-			}
 			
+			
+			if(opcion.equals(caracteristicas[posicion])) { 
+				
+				System.out.println("SI");
+				
+			}else {
+				System.out.println("NO!!");
+			}
 		}
 		
 		System.out.println("¿Intentas resolverlo? ¿Quién crees que es?");
@@ -67,12 +66,14 @@ public static void mostrarArray(String[] a) {
 		System.out.println(a[i]);
 	}
 	}
-public static void generarObjetivoRandom(String [] a) {
+public static int generarObjetivoRandom(String [] a) {
 	Random random= new Random();
 	
-	int posicion=random.nextInt(3);
+	int posicion=random.nextInt(a.length);// Para que me genere un numero del 0 al numero de elementos que tenga mi array
 	
-	System.out.println(a[posicion]);
+	//System.out.println(a[posicion]);
+	
+	return posicion;
 	
 	}
 
