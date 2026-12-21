@@ -32,7 +32,7 @@ public static void main(String[] args) {
 	for (int i = 0; i < PremiosAsignados.length; i++) {
 		for (int j = 0; j < PremiosAsignados.length; j++) {
 			PremiosAsignados[i][1]=premioGenerado(crearBomboPremios(numpremios), indicePremioGenerado(numpremios));
-			
+						
 		}
 	}
 	
@@ -63,7 +63,7 @@ public static String[] crearBomboPremios(int a) {
 	bomboPremios[3]="CUARTO PREMIO";
 	bomboPremios[4]="CUARTO PREMIO";
 	
-	for (int i = 5; i < 12; i++) {
+	for (int i = 5; i < 13; i++) {
 		bomboPremios[i]="QUINTO PREMIO";
 	}
 	
