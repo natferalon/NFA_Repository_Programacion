@@ -42,7 +42,7 @@ public static void main(String[] args) {
 	
 	
 	
-	for (int i = 0; i < PremiosAsignados.length; i++) {
+	for (int i = 0; i < PremiosAsignados.length; i++) { 
 		System.out.println("NÚMERO -> "+PremiosAsignados[i][0]+" | PREMIO : "+PremiosAsignados[i][1]);
 		
 	}
@@ -99,4 +99,5 @@ public static String premioGenerado(String [] a, int b) {
 	return premioGenerado;
 	
 }
+public static 
 }
