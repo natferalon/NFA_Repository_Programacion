@@ -20,6 +20,9 @@ public static void main(String[] args) {
 	//System.out.println(indicePremioGenerado(crearBomboPremios(numpremios)));
 	//indicePremioGenerado(crearBomboPremios(numpremios));
 	
+	String premioAsignado=null;
+	String[] arrayBombo=crearBomboPremios(numpremios); //De esta forma guardo el array que me devuelve mi metodo
+	int indicePremio;
 	
 	
 	String[][] PremiosAsignados= new String[numpremios][2];
@@ -30,11 +33,12 @@ public static void main(String[] args) {
 		}
 	}
 	for (int i = 0; i < PremiosAsignados.length; i++) {
-		for (int j = 0; j < PremiosAsignados.length; j++) {
-			PremiosAsignados[i][1]=premioGenerado(crearBomboPremios(numpremios), indicePremioGenerado(numpremios));
-						
+		do {
+			indicePremio= indicePremioGenerado(arrayBombo.length);// De esta forma genero el indice del array dentro de sus limites
+		} while (arrayBombo[indicePremio]==premioAsignado);
+		PremiosAsignados[i][1]=arrayBombo[indicePremio];
+		arrayBombo[indicePremio] = premioAsignado;
 		}
-	}
 	
 	
 	
@@ -71,7 +75,7 @@ public static String[] crearBomboPremios(int a) {
 		bomboPremios[i]="pedrea";
 	}
 	
-	//System.out.println("Bombo de premios creado...");
+	System.out.println("Bombo de premios creado...");
 	
 	return bomboPremios;
 	
