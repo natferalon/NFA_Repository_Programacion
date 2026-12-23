@@ -56,7 +56,10 @@ public class Gestion_menus {
 	    
 	    static int calculaPrecioMedio(String[][] menu, int tipoMenu, char tipoPlato) {
 	        int suma = 0, contador = 0;
-
+	        
+	        for (int j = 0; j < menu[tipoMenu].length; j++) { // j en vez de i puesto que para la i ya le estoy dando una posición en concreto
+				String[] datos= menu[tipoMenu][j].split(",");
+			}
 	    	
 	        
 	        return contador == 0 ? 0 : suma / contador;
